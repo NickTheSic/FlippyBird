@@ -46,6 +46,9 @@ protected:
 	int Score;
 	int HighScore; //For constant score cuase I need a bonus
 
+	void Save();
+	void Load();
+
 public:
     Game(fw::Framework* pFramework);
     virtual ~Game();

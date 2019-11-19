@@ -51,6 +51,19 @@ public:
 		m_Meshes.at(hundreth)->Draw(cam, sp, fw::vec2(7,0), m_Texture);
 		m_Meshes.at(tenth)->Draw(cam, sp, fw::vec2(11,0), m_Texture);
 		m_Meshes.at(ones)->Draw(cam, sp, fw::vec2(15,0), m_Texture);
+
+		float Hones = Highscore % 10;
+		float Htenth = (Highscore / 10) % 10;
+		float Hhundreth = (Highscore / 100) % 10;
+
+		m_Meshes.at(Hhundreth)->Draw(cam, sp, fw::vec2(7, 90), m_Texture);
+		m_Meshes.at(Htenth)->Draw(cam, sp, fw::vec2(11, 90), m_Texture);
+		m_Meshes.at(Hones)->Draw(cam, sp, fw::vec2(15, 90), m_Texture);
+	}
+
+	void SetHighscore(int s)
+	{
+		Highscore = s;
 	}
 
 private:
@@ -58,4 +71,5 @@ private:
 	GLuint m_Texture;
 	fw::ShaderProgram* sp;
 	int Score;
+	int Highscore;
 };

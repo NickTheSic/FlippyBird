@@ -11,6 +11,8 @@
 #include "GameObjects/PlayerController.h"
 #include "UI.h"
 
+#include <fstream>
+
 using namespace fw;
 
 Game::Game(Framework* pFramework)
@@ -45,6 +47,7 @@ Game::Game(Framework* pFramework)
 
 Game::~Game()
 {
+	Save();
     delete m_pController;
 	delete m_UI;
     delete m_pPlayer;
@@ -138,7 +141,7 @@ void Game::Init()
 
 	m_Font12 = LoadTexture("Data/Textures/Font12.png");
 	m_UI = new UI(m_Font12, m_pShaderTexture);
-
+	Load();
 	Reset();
 
 }
@@ -203,11 +206,20 @@ void Game::Update(float deltaTime)
 			}
 		}
 	}
+
+
+	if (Score > HighScore)
+	{
+		HighScore = Score;
+		m_UI->SetHighscore(HighScore);
+	}
+
     CheckForCollisions();
 }
 
 void Game::Reset()
 {
+	Save();
 	float y1 = RandomFloat(-25, 0);
 	float y2 = RandomFloat(-25, 0);
 	Score = 0;
@@ -249,7 +261,7 @@ void Game::CheckForCollisions()
 	{
 		if (m_pPlayer->IsColliding(p))
 		{
-			//m_pPlayer->OnCollision(p);
+			m_pPlayer->OnCollision(p);
 		}
 	}
     ///if( m_pBall->IsColliding( m_pPlayer ) )
@@ -257,4 +269,30 @@ void Game::CheckForCollisions()
      //   m_pPlayer->OnCollision( m_pBall );
     ///    m_pBall->OnCollision( m_pPlayer );
     }
+}
+
+
+void Game::Save()
+{
+	std::ofstream ostream;
+	ostream.open("Data/hscore.dat", std::ios::out | std::ios::binary);
+
+	if (ostream.is_open() == true)
+	{
+		ostream.write((const char*)&HighScore, sizeof(HighScore));
+		ostream.close();
+	}
+}
+
+void Game::Load()
+{
+	std::ifstream istream;
+	istream.open("Data/hscore.dat", std::ios::in | std::ios::binary);
+	HighScore = 0;
+	if (istream.is_open() == true)
+	{
+		istream.read((char*)&HighScore, sizeof(HighScore));
+		istream.close();
+	}
+	m_UI->SetHighscore(HighScore);
 }
